@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="探索職場穿衣風格傳達的信號。" />
+  <title>今天怎麼穿？｜職場穿搭信號實驗室</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+    :root { --ink:#172222; --muted:#60706f; --paper:#f7f5ef; --coral:#fb765c; --yellow:#ffc83d; --blue:#7db5cb; --mint:#a7d6bd; --line:#d8ddd5; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:var(--paper); font-family:"Noto Sans TC",system-ui,sans-serif; }
+    .wrap { width:min(1060px,calc(100% - 40px)); margin:auto; padding:42px 0 58px; }
+    .eyebrow { font:500 12px/1 "DM Mono",monospace; letter-spacing:.1em; color:#d84d37; text-transform:uppercase; }
+    h1 { max-width:760px; margin:15px 0 12px; font-size:clamp(34px,5.5vw,64px); line-height:1.18; letter-spacing:-.055em; }
+    .intro { max-width:650px; margin:0 0 32px; color:var(--muted); font-size:17px; line-height:1.75; }
+    .question { display:flex; align-items:center; gap:13px; margin:0 0 18px; font-size:20px; font-weight:700; }
+    .step { display:grid; place-items:center; width:31px; height:31px; border-radius:50%; background:var(--ink); color:white; font:500 14px "DM Mono",monospace; }
+    .styles { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    button { appearance:none; font:inherit; color:inherit; cursor:pointer; }
+    .style { min-height:142px; padding:19px; text-align:left; border:2px solid var(--line); border-radius:16px; background:#fffdf9; transition:transform .18s, border-color .18s, box-shadow .18s; }
+    .style:hover,.style:focus-visible { transform:translateY(-4px); border-color:var(--ink); box-shadow:5px 6px 0 var(--ink); outline:none; }
+    .style[aria-pressed="true"] { border-color:var(--ink); background:var(--yellow); box-shadow:5px 6px 0 var(--ink); }
+    .icon { display:block; margin-bottom:13px; font-size:32px; line-height:1; }
+    .name { display:block; font-size:18px; font-weight:800; }
+    .hint { display:block; margin-top:3px; color:var(--muted); font-size:13px; }
+    .result { display:none; margin-top:30px; padding:clamp(22px,5vw,45px); border:2px solid var(--ink); border-radius:20px; background:var(--blue); animation:rise .35s ease both; }
+    .result.show { display:grid; grid-template-columns:1fr auto; gap:22px; }
+    .result-label { margin:0 0 5px; font:500 12px "DM Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+    #result-title { margin:0 0 12px; font-size:clamp(27px,4vw,42px); letter-spacing:-.04em; }
+    #result-text { max-width:650px; margin:0; font-size:17px; line-height:1.75; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:19px; }
+    .tag { padding:7px 11px; border:1.5px solid var(--ink); border-radius:999px; background:#fffdf9; font-size:13px; font-weight:700; }
+    .signal { align-self:center; font-size:78px; }
+    .note { margin:27px 0 0; padding:17px 20px; border-left:5px solid var(--coral); background:#f1eee7; color:#4e5b5a; line-height:1.65; }
+    .reset { margin-top:20px; padding:10px 15px; border:2px solid var(--ink); border-radius:9px; background:transparent; font-weight:700; }
+    .reset:hover { background:var(--ink); color:white; }
+    footer { margin-top:48px; color:#75817e; font:12px "DM Mono",monospace; }
+    @keyframes rise { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+    @media (max-width:650px) { .wrap{width:min(100% - 28px,1060px);padding-top:30px}.styles{grid-template-columns:repeat(2,1fr);gap:10px}.style{min-height:125px;padding:15px}.result.show{grid-template-columns:1fr}.signal{display:none} }
+    @media (max-width:390px) { .styles{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">Workwear signal lab / 01</div>
+    <h1>今天的穿搭，<br>想說些什麼？</h1>
+    <p class="intro">衣服不只關於「好不好看」，也會在進辦公室前替你送出第一個訊號。選一種你會穿去上班的風格，看看它可能帶給他人的感受。</p>
+    <p class="question"><span class="step">1</span> 選擇你的上班穿衣風格</p>
+    <section class="styles" aria-label="穿衣風格選擇">
+      <button class="style" data-style="formal" aria-pressed="false"><span class="icon">🧥</span><span class="name">正式專業</span><span class="hint">西裝、襯衫、俐落剪裁</span></button>
+      <button class="style" data-style="smart" aria-pressed="false"><span class="icon">👟</span><span class="name">商務休閒</span><span class="hint">針織、襯衫、乾淨球鞋</span></button>
+      <button class="style" data-style="creative" aria-pressed="false"><span class="icon">🎨</span><span class="name">創意個性</span><span class="hint">色彩、配件、獨特輪廓</span></button>
+      <button class="style" data-style="minimal" aria-pressed="false"><span class="icon">◻️</span><span class="name">極簡俐落</span><span class="hint">中性色、簡單線條</span></button>
+      <button class="style" data-style="comfortable" aria-pressed="false"><span class="icon">☁️</span><span class="name">舒適自然</span><span class="hint">寬鬆、棉麻、柔和層次</span></button>
+      <button class="style" data-style="street" aria-pressed="false"><span class="icon">⚡</span><span class="name">潮流街頭</span><span class="hint">機能、潮牌、鮮明單品</span></button>
+    </section>
+    <section class="result" id="result" aria-live="polite">
+      <div><p class="result-label">你傳遞的可能訊號</p><h2 id="result-title"></h2><p id="result-text"></p><div class="tags" id="tags"></div><button class="reset" id="reset">重新選擇</button></div>
+      <div class="signal" id="signal" aria-hidden="true"></div>
+    </section>
+    <p class="note">小提醒：穿搭的解讀會因產業、公司文化與個人互動而不同。最有說服力的風格，是能讓你自在做自己，也尊重工作情境的選擇。</p>
+    <footer>給正在探索職場表達方式的你 · 沒有標準答案</footer>
+  </main>
+  <script>
+    const data={
+      formal:{title:'正式專業：可靠、準備充分',text:'這種穿著常讓人感到你重視場合、做事有條理，也願意承擔責任。在需要建立信任、面對客戶或進行正式簡報時，特別能帶來穩重感。',tags:['可信賴','重視細節','專注'],icon:'🧥'},
+      smart:{title:'商務休閒：親近、自信有彈性',text:'它在專業與自在之間取得平衡，傳達你了解工作情境、同時保有親和力。很適合需要合作、溝通或節奏快速的日常。',tags:['好合作','有精神','靈活'],icon:'👟'},
+      creative:{title:'創意個性：有想法、敢於表達',text:'顏色、配件或特別的版型，會讓人感受到你的美感與觀點。它可能開啟話題，也傳達你願意用自己的方式解決問題。',tags:['有創意','記憶點','表達力'],icon:'🎨'},
+      minimal:{title:'極簡俐落：冷靜、有效率',text:'乾淨的色調和簡單的線條，常傳達出清晰、自律與不被雜訊干擾的感覺。它讓注意力更容易回到你的想法與工作成果。',tags:['清晰','自律','沉著'],icon:'◻️'},
+      comfortable:{title:'舒適自然：真誠、讓人放鬆',text:'柔軟且不過度拘束的穿著，容易帶來友善、好接近的印象。它能讓人感覺你重視人的感受，也有穩定而溫和的節奏。',tags:['親和','真誠','有溫度'],icon:'☁️'},
+      street:{title:'潮流街頭：有活力、掌握趨勢',text:'鮮明單品與機能細節，可能傳達你對新事物敏銳、能量充沛且有鮮明的自我。適當拿捏時，也能成為新世代觀點的視覺表達。',tags:['有活力','前瞻','有態度'],icon:'⚡'}
+    };
+    const result=document.querySelector('#result');
+    document.querySelectorAll('.style').forEach(button=>button.addEventListener('click',()=>{
+      const chosen=data[button.dataset.style];
+      document.querySelectorAll('.style').forEach(b=>b.setAttribute('aria-pressed',b===button));
+      document.querySelector('#result-title').textContent=chosen.title;
+      document.querySelector('#result-text').textContent=chosen.text;
+      document.querySelector('#signal').textContent=chosen.icon;
+      document.querySelector('#tags').innerHTML=chosen.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+      result.classList.add('show'); result.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }));
+    document.querySelector('#reset').addEventListener('click',()=>{result.classList.remove('show');document.querySelectorAll('.style').forEach(b=>b.setAttribute('aria-pressed','false'));});
+  </script>
+</body>
+</html>
